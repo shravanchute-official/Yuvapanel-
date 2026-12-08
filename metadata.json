@@ -1,0 +1,8 @@
+{
+  "name": "Yuvapanel",
+  "description": "Government Schemes, Exams, and Scholarships discovery & alert portal for students in India",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

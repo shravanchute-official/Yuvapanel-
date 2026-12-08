@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="yuvapanel_admin_pin_security.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_auth_rate_limit.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_admin_deletion_security.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_firebase_messaging_prefs.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_fcm_prefs.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_ad_frequency_prefs.xml"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="yuvapanel_admin_pin_security.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_auth_rate_limit.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_admin_deletion_security.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_firebase_messaging_prefs.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_fcm_prefs.xml"/>
+        <exclude domain="sharedpref" path="yuvapanel_ad_frequency_prefs.xml"/>
+    </device-transfer>
+</data-extraction-rules>

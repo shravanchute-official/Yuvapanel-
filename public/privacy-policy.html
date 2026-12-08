@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Yuvapanel (युवापैनल)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --primary: #1a56db;
+      --primary-soft: #e8f0fe;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      color: var(--primary);
+    }
+    .meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 8px;
+    }
+    .lang-btn {
+      border: 1px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .banner {
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .card.disclaimer {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .card.disclaimer h2 { color: var(--amber); }
+    p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    li { margin-bottom: 6px; }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+    a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-bar">
+        <div>
+          <h1>Privacy Policy — Yuvapanel</h1>
+          <p class="meta">Package: <strong>com.yuvapanel.app</strong> • Effective: November 2026 (Version 1.1)</p>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+          <button id="btn-hi" class="lang-btn" onclick="setLang('hi')">हिंदी</button>
+        </div>
+      </div>
+      <div class="banner" id="banner-en">
+        <strong>Your Privacy Is Our Priority:</strong> Yuvapanel never sells or rents your personal information to third parties.
+      </div>
+      <div class="banner hidden" id="banner-hi">
+        <strong>आपकी गोपनीयता हमारी प्राथमिकता है:</strong> Yuvapanel कभी भी आपका व्यक्तिगत डेटा किसी तीसरे पक्ष को नहीं बेचता या किराए पर नहीं देता।
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <main id="content-en">
+      <section class="card">
+        <h2>1. Introduction &amp; Scope</h2>
+        <p>Yuvapanel (<strong>com.yuvapanel.app</strong>) is an independent student discovery portal that aggregates publicly available information about Indian scholarships, government welfare schemes, and competitive exams. This Privacy Policy explains what data is collected, how it is processed, which third-party SDKs are used, and how you can control or delete your data.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Information We Collect &amp; App Permissions</h2>
+        <ul>
+          <li><strong>Local Profile &amp; Eligibility Filters:</strong> Your selected State, Education Level, Reservation Category, Gender, Language, and optional display name/phone are stored locally on your device via Android Room Database.</li>
+          <li><strong>Bookmarks &amp; Search History:</strong> Saved listings, reminder intervals, and recent searches stay locally on your device.</li>
+          <li><strong>Push Notifications (FCM &amp; POST_NOTIFICATIONS):</strong> A Firebase Cloud Messaging (FCM) registration token and topic subscriptions are used solely to deliver category, state, education-tier, and deadline alerts. Notification permission on Android 13+ is optional and manageable inside Alerts &rarr; Settings.</li>
+          <li><strong>Background Sync (WorkManager):</strong> Periodic 15-minute background sync runs when connected to keep listings and deletions up to date.</li>
+          <li><strong>Admin-Only Google Sign-In:</strong> Google Sign-In is restricted strictly to authorized Admin CMS verification; student users can browse all opportunities without signing in.</li>
+        </ul>
+      </section>
+
+      <section class="card disclaimer">
+        <h2>3. Government Non-Affiliation &amp; External Portal Links</h2>
+        <p><strong>Yuvapanel is NOT an official government application</strong> and is NOT affiliated with, endorsed by, or representing any central or state government department, ministry, or examination agency.</p>
+        <p>All scheme, scholarship, and exam information is curated strictly as an <strong>Official Source Reference</strong> from public portals (including myscheme.gov.in, scholarships.gov.in, upsc.gov.in, ssc.gov.in, peb.mp.gov.in, mahadbt.maharashtra.gov.in). Opening an external official link directs you outside the app under that portal's own privacy policy.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Third-Party Services &amp; Cloud Sync (Firebase)</h2>
+        <ul>
+          <li><strong>Cloud Firestore:</strong> Syncs public scheme listings, deletions, and admin broadcast alerts across devices.</li>
+          <li><strong>Firebase Cloud Messaging (FCM):</strong> Delivers opted-in push notifications and supports token diagnostics in Alerts &rarr; Settings.</li>
+          <li><strong>Firebase App Check:</strong> Protects backend endpoints against abuse and automated bots.</li>
+          <li><strong>Firebase Authentication:</strong> Used strictly for authorized Admin CMS verification.</li>
+        </ul>
+        <p style="margin-top:8px;">Yuvapanel does <strong>not</strong> access or collect your contacts, GPS location, camera, microphone, or personal media storage.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Advertising &amp; AD_ID (Google AdMob)</h2>
+        <p>To keep Yuvapanel free for students, the app displays banner ads and frequency-capped interstitial ads (with a minimum 3-minute cooldown that never blocks Back navigation) via Google AdMob. AdMob may use the Android Advertising ID (<code>AD_ID</code>) and basic app diagnostics to serve and measure ads. You can opt out or reset your Advertising ID anytime via <strong>Android Settings &rarr; Google &rarr; Ads</strong>.</p>
+      </section>
+
+      <section class="card">
+        <h2>6. Data Security, Retention &amp; Children's Privacy</h2>
+        <ul>
+          <li><strong>Encryption in Transit:</strong> All network requests to Firebase, Google AdMob, and external links are encrypted using HTTPS (TLS/SSL).</li>
+          <li><strong>Retention:</strong> Local preferences, bookmarks, and search history remain on your device until cleared, deleted via Account Deletion, or uninstalled.</li>
+          <li><strong>Children's Privacy:</strong> Yuvapanel is designed for students and exam aspirants and does not knowingly collect personal information from children under 13 years of age. Contact us if you believe a child submitted personal data so we can remove it immediately.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>7. Your Rights, Account &amp; Data Deletion</h2>
+        <p>You can permanently delete your data directly inside the app:</p>
+        <ul>
+          <li>Open the <strong>Profile</strong> tab &rarr; tap <strong>Delete Account &amp; Data</strong> and confirm. This erases local profile preferences, bookmarks, search history, local notifications, and any linked Firebase Auth / Cloud Firestore records.</li>
+          <li>You can turn off all or specific push categories anytime in <strong>Alerts &rarr; Settings</strong>, or uninstall the app to clear all local storage.</li>
+          <li>For manual deletion assistance, email <a href="mailto:shravanchute68@gmail.com">shravanchute68@gmail.com</a>.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>8. Contact &amp; Grievance Officer</h2>
+        <p>Email: <a href="mailto:shravanchute68@gmail.com">shravanchute68@gmail.com</a><br />Developer: Yuvapanel Team<br />Country: India</p>
+      </section>
+    </main>
+
+    <!-- HINDI -->
+    <main id="content-hi" class="hidden">
+      <section class="card">
+        <h2>1. परिचय एवं दायरा</h2>
+        <p>Yuvapanel (<strong>com.yuvapanel.app</strong>) भारतीय छात्रों और युवाओं के लिए सार्वजनिक पोर्टलों से छात्रवृत्ति (Scholarships), सरकारी योजनाएं (Govt Schemes), और प्रतियोगी परीक्षाओं (Competitive Exams) की जानकारी संकलित करने वाला एक स्वतंत्र मंच है। यह गोपनीयता नीति बताती है कि हम कौन-सी जानकारी एकत्र करते हैं, उसका उपयोग कैसे होता है, और आप अपना डेटा कैसे हटा सकते हैं।</p>
+      </section>
+
+      <section class="card">
+        <h2>2. एकत्र की जाने वाली जानकारी और अनुमतियाँ</h2>
+        <ul>
+          <li><strong>स्थानीय प्रोफाइल व पात्रता फ़िल्टर:</strong> राज्य, शिक्षा स्तर, श्रेणी, लिंग, भाषा और वैकल्पिक नाम/मोबाइल नंबर केवल आपके डिवाइस पर (Android Room Database) सेव रहते हैं।</li>
+          <li><strong>बुकमार्क व खोज इतिहास:</strong> सहेजी गई योजनाएं, डेडलाइन रिमाइंडर सेटिंग्स और हालिया खोजें डिवाइस पर स्थानीय रूप से रहती हैं।</li>
+          <li><strong>पुश नोटिफिकेशन (FCM व POST_NOTIFICATIONS):</strong> आपकी पसंद के अनुसार अलर्ट भेजने हेतु FCM रजिस्ट्रेशन टोकन व विषय प्राथमिकताएं उपयोग होती हैं। Android 13+ पर यह अनुमति वैकल्पिक है।</li>
+          <li><strong>बैकग्राउंड सिंक (WorkManager):</strong> नए अपडेट और हटाई गई लिस्टिंग सिंक रखने के लिए हर 15 मिनट में ऑटो-सिंक चलता है।</li>
+          <li><strong>एडमिन Google Sign-In:</strong> Google साइन-इन केवल अधिकृत एडमिन CMS सत्यापन के लिए है; छात्र बिना लॉगिन के सभी सुविधाएँ उपयोग कर सकते हैं।</li>
+        </ul>
+      </section>
+
+      <section class="card disclaimer">
+        <h2>3. सरकारी गैर-संबद्धता व बाहरी पोर्टल लिंक</h2>
+        <p><strong>Yuvapanel किसी भी सरकारी संस्था, मंत्रालय या विभाग का आधिकारिक ऐप नहीं है</strong> और न ही किसी सरकार का प्रतिनिधित्व करता है।</p>
+        <p>सभी जानकारी केवल सार्वजनिक सरकारी पोर्टलों (जैसे myscheme.gov.in, scholarships.gov.in, upsc.gov.in, ssc.gov.in, peb.mp.gov.in, mahadbt.maharashtra.gov.in) से <strong>Official Source Reference</strong> के रूप में संकलित की जाती है। बाहरी लिंक खोलने पर संबंधित पोर्टल की गोपनीयता नीति लागू होती है।</p>
+      </section>
+
+      <section class="card">
+        <h2>4. क्लाउड सिंक व थर्ड-पार्टी सेवाएँ (Firebase)</h2>
+        <ul>
+          <li><strong>Cloud Firestore:</strong> सार्वजनिक लिस्टिंग, डिलीट और ब्रॉडकास्ट अलर्ट सिंक करने के लिए।</li>
+          <li><strong>Firebase Cloud Messaging (FCM):</strong> पुश नोटिफिकेशन डिलीवरी व टोकन डायग्नोस्टिक्स के लिए।</li>
+          <li><strong>Firebase App Check:</strong> ऐप को बॉट्स व अनधिकृत दुरुपयोग से बचाने के लिए।</li>
+          <li><strong>Firebase Authentication:</strong> केवल अधिकृत Admin CMS सत्यापन हेतु।</li>
+        </ul>
+        <p style="margin-top:8px;">हम आपकी संपर्क सूची, GPS लोकेशन, कैमरा, माइक्रोफ़ोन या मीडिया स्टोरेज एकत्र नहीं करते।</p>
+      </section>
+
+      <section class="card">
+        <h2>5. विज्ञापन नीतियाँ (Google AdMob)</h2>
+        <p>इस निःशुल्क सेवा को चलाने के लिए ऐप Google AdMob के बैनर और 3-मिनट कूलडाउन वाले इंटरस्टिशियल विज्ञापन दिखाता है। विज्ञापन हेतु Android Advertising ID (<code>AD_ID</code>) उपयोग हो सकता है। आप फ़ोन की <strong>Settings &rarr; Google &rarr; Ads</strong> से कभी भी पर्सनलाइज्ड विज्ञापन बंद कर सकते हैं।</p>
+      </section>
+
+      <section class="card">
+        <h2>6. डेटा सुरक्षा, प्रतिधारण व बाल गोपनीयता</h2>
+        <ul>
+          <li><strong>सुरक्षा:</strong> सभी नेटवर्क संचार HTTPS (TLS/SSL) द्वारा एन्क्रिप्टेड हैं।</li>
+          <li><strong>प्रतिधारण:</strong> स्थानीय डेटा आपके डिवाइस पर तब तक रहता है जब तक आप उसे डिलीट न करें या ऐप अनइंस्टॉल न करें।</li>
+          <li><strong>बाल गोपनीयता:</strong> यह ऐप जानबूझकर 13 वर्ष से कम आयु के बच्चों से व्यक्तिगत डेटा एकत्र नहीं करता।</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>7. आपके अधिकार और खाता/डेटा डिलीट करना</h2>
+        <ul>
+          <li>ऐप के <strong>Profile</strong> टैब में जाकर <strong>खाता और डेटा डिलीट करें (Delete Account)</strong> से पूरा स्थानीय व जुड़ा हुआ क्लाउड डेटा तुरंत हटाया जा सकता है।</li>
+          <li>Alerts &rarr; Settings से सभी पुश अलर्ट कभी भी बंद किए जा सकते हैं।</li>
+          <li>सहायता हेतु ईमेल करें: <a href="mailto:shravanchute68@gmail.com">shravanchute68@gmail.com</a></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>8. संपर्क एवं शिकायत अधिकारी</h2>
+        <p>ईमेल: <a href="mailto:shravanchute68@gmail.com">shravanchute68@gmail.com</a><br />डेवलपर: Yuvapanel Team<br />देश: भारत (India)</p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Yuvapanel Team • <a href="mailto:shravanchute68@gmail.com">shravanchute68@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const isHi = lang === 'hi';
+      document.getElementById('content-en').classList.toggle('hidden', isHi);
+      document.getElementById('content-hi').classList.toggle('hidden', !isHi);
+      document.getElementById('banner-en').classList.toggle('hidden', isHi);
+      document.getElementById('banner-hi').classList.toggle('hidden', !isHi);
+      document.getElementById('btn-en').classList.toggle('active', !isHi);
+      document.getElementById('btn-hi').classList.toggle('active', isHi);
+    }
+  </script>
+</body>
+</html>

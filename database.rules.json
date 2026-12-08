@@ -1,0 +1,50 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "listings": {
+      ".read": true,
+      "$listingId": {
+        ".write": "auth != null && ((auth.token.email === 'shravanchute68@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).exists())",
+        ".validate": "newData.hasChildren(['id', 'title', 'category', 'officialLink', 'sourceName']) && newData.child('id').isString() && newData.child('id').val() === $listingId && newData.child('title').isString() && newData.child('title').val().length >= 1 && newData.child('title').val().length <= 500 && (newData.child('category').val() === 'SCHEME' || newData.child('category').val() === 'EXAM' || newData.child('category').val() === 'SCHOLARSHIP') && newData.child('officialLink').isString() && newData.child('sourceName').isString()"
+      }
+    },
+    "broadcast_alerts": {
+      ".read": true,
+      "$alertId": {
+        ".write": "auth != null && ((auth.token.email === 'shravanchute68@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).exists())",
+        ".validate": "newData.hasChildren(['id', 'title', 'message']) && newData.child('id').isString() && newData.child('id').val() === $alertId && newData.child('title').isString() && newData.child('message').isString()"
+      }
+    },
+    "deleted_listings": {
+      ".read": true,
+      "$listingId": {
+        ".write": "auth != null && ((auth.token.email === 'shravanchute68@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).exists())",
+        ".validate": "newData.hasChildren(['id', 'deletedAt']) && newData.child('id').isString() && newData.child('id').val() === $listingId"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "saved_items": {
+          "$listingId": {
+            ".validate": "newData.hasChildren(['listingId', 'userId', 'title', 'isSaved']) && newData.child('listingId').val() === $listingId && newData.child('userId').val() === $uid"
+          }
+        }
+      }
+    },
+    "fcm_tokens": {
+      ".read": false,
+      "$tokenId": {
+        ".write": "newData.hasChildren(['token', 'platform', 'updatedAt']) && newData.child('token').isString() && newData.child('token').val() === $tokenId && newData.child('platform').val() === 'android'"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Strict Admin RBAC: verified runtime admin email OR server-provisioned /admins/{uid} document
+    function isAdmin() {
+      return isSignedIn() && (
+        ('email' in request.auth.token &&
+         request.auth.token.email == 'shravanchute68@gmail.com' &&
+         request.auth.token.get('email_verified', false) == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidListing(data) {
+      return data.keys().hasAll(['id', 'title', 'category', 'officialLink', 'sourceName']) &&
+             data.keys().hasOnly([
+               'id', 'title', 'titleHi', 'description', 'descriptionHi',
+               'category', 'state', 'educationLevel', 'reservationCategory', 'gender',
+               'eligibilityCriteria', 'eligibilityCriteriaHi', 'requiredDocuments',
+               'requiredDocumentsHi', 'applicationProcess', 'applicationProcessHi',
+               'officialLink', 'sourceName', 'announcementDate', 'deadlineDate',
+               'daysRemaining', 'isTrending', 'createdAt', 'updatedAt'
+             ]) &&
+             data.id is string && data.id.size() >= 1 && data.id.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 500 &&
+             (!('titleHi' in data) || (data.titleHi is string && data.titleHi.size() <= 500)) &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 5000)) &&
+             (!('descriptionHi' in data) || (data.descriptionHi is string && data.descriptionHi.size() <= 5000)) &&
+             data.category in ['SCHEME', 'EXAM', 'SCHOLARSHIP'] &&
+             (!('state' in data) || (data.state is string && data.state.size() <= 100)) &&
+             (!('educationLevel' in data) || (data.educationLevel is string && data.educationLevel.size() <= 100)) &&
+             (!('reservationCategory' in data) || (data.reservationCategory is string && data.reservationCategory.size() <= 100)) &&
+             (!('gender' in data) || (data.gender is string && data.gender.size() <= 50)) &&
+             (!('eligibilityCriteria' in data) || (data.eligibilityCriteria is string && data.eligibilityCriteria.size() <= 5000)) &&
+             (!('eligibilityCriteriaHi' in data) || (data.eligibilityCriteriaHi is string && data.eligibilityCriteriaHi.size() <= 5000)) &&
+             (!('requiredDocuments' in data) || (data.requiredDocuments is string && data.requiredDocuments.size() <= 3000)) &&
+             (!('requiredDocumentsHi' in data) || (data.requiredDocumentsHi is string && data.requiredDocumentsHi.size() <= 3000)) &&
+             (!('applicationProcess' in data) || (data.applicationProcess is string && data.applicationProcess.size() <= 5000)) &&
+             (!('applicationProcessHi' in data) || (data.applicationProcessHi is string && data.applicationProcessHi.size() <= 5000)) &&
+             data.officialLink is string && data.officialLink.size() >= 1 && data.officialLink.size() <= 1000 &&
+             data.sourceName is string && data.sourceName.size() >= 1 && data.sourceName.size() <= 200 &&
+             (!('announcementDate' in data) || (data.announcementDate is string && data.announcementDate.size() <= 64)) &&
+             (!('deadlineDate' in data) || (data.deadlineDate is string && data.deadlineDate.size() <= 64)) &&
+             (!('daysRemaining' in data) || data.daysRemaining is int) &&
+             (!('isTrending' in data) || data.isTrending is bool) &&
+             (!('createdAt' in data) || data.createdAt is int) &&
+             (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt <= request.time));
+    }
+
+    function isValidSavedItem(data, userId, listingId) {
+      return data.keys().hasAll(['listingId', 'userId', 'title', 'isSaved']) &&
+             data.keys().hasOnly([
+               'listingId', 'userId', 'title', 'titleHi', 'category',
+               'state', 'educationLevel', 'deadlineDate', 'officialLink',
+               'sourceName', 'isSaved', 'savedAt', 'lastSyncedAt'
+             ]) &&
+             data.listingId is string && data.listingId == listingId &&
+             data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 500 &&
+             (!('titleHi' in data) || (data.titleHi is string && data.titleHi.size() <= 500)) &&
+             (!('category' in data) || (data.category is string && data.category.size() <= 50)) &&
+             (!('state' in data) || (data.state is string && data.state.size() <= 100)) &&
+             (!('educationLevel' in data) || (data.educationLevel is string && data.educationLevel.size() <= 100)) &&
+             (!('deadlineDate' in data) || (data.deadlineDate is string && data.deadlineDate.size() <= 64)) &&
+             (!('officialLink' in data) || (data.officialLink is string && data.officialLink.size() <= 1000)) &&
+             (!('sourceName' in data) || (data.sourceName is string && data.sourceName.size() <= 200)) &&
+             data.isSaved is bool &&
+             (!('savedAt' in data) || data.savedAt is int) &&
+             (!('lastSyncedAt' in data) || data.lastSyncedAt is int);
+    }
+
+    function isValidBroadcastAlert(data) {
+      return data.keys().hasAll(['id', 'title', 'message']) &&
+             data.keys().hasOnly(['id', 'title', 'message', 'category', 'targetListingId', 'createdMillis', 'timestamp']) &&
+             data.id is string && data.id.size() >= 1 && data.id.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 300 &&
+             data.message is string && data.message.size() >= 1 && data.message.size() <= 1500 &&
+             (!('category' in data) || (data.category is string && data.category.size() <= 50)) &&
+             (!('targetListingId' in data) || (data.targetListingId is string && data.targetListingId.size() <= 128)) &&
+             (!('createdMillis' in data) || data.createdMillis is int) &&
+             (!('timestamp' in data) || (data.timestamp is timestamp && data.timestamp <= request.time));
+    }
+
+    function isValidFcmToken(data, tokenId) {
+      return data.keys().hasAll(['token', 'platform', 'updatedAt']) &&
+             data.keys().hasOnly(['token', 'platform', 'updatedAt']) &&
+             data.token is string && data.token == tokenId &&
+             data.platform == 'android' &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidDeletedListing(data, listingId) {
+      return data.keys().hasAll(['id', 'deletedAt']) &&
+             data.keys().hasOnly(['id', 'deletedAt', 'deletedBy']) &&
+             data.id is string && data.id == listingId &&
+             data.deletedAt is timestamp && data.deletedAt <= request.time &&
+             (!('deletedBy' in data) || (data.deletedBy is string && data.deletedBy == request.auth.uid && data.deletedBy.size() <= 128));
+    }
+
+    // Server-managed admin allowlist (no client writes)
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Public listings collection for students (Schemes, Exams, Scholarships)
+    // Public read is permitted; writes & deletes are strictly restricted to verified Admins.
+    match /listings/{listingId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidId(listingId) && isValidListing(incoming()) && incoming().id == listingId;
+      allow update: if isAdmin() && isValidId(listingId) && isValidListing(incoming()) && incoming().id == existing().id;
+      allow delete: if isAdmin() && isValidId(listingId);
+    }
+
+    // Broadcast alerts collection for pushing live notifications to all devices
+    // Public read for students; writes & deletes strictly restricted to verified Admins.
+    match /broadcast_alerts/{alertId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidId(alertId) && isValidBroadcastAlert(incoming()) && incoming().id == alertId;
+      allow update: if isAdmin() && isValidId(alertId) && isValidBroadcastAlert(incoming()) && incoming().id == existing().id;
+      allow delete: if isAdmin() && isValidId(alertId);
+    }
+
+    // Authenticated owner isolation only (zero unauthenticated access)
+    match /users/{userId} {
+      allow get, delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow create, update: if isSignedIn() && isValidId(userId) && request.auth.uid == userId &&
+                               !('role' in incoming()) && !('isAdmin' in incoming());
+      allow list: if false;
+
+      match /saved_items/{listingId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(listingId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+        allow create: if isSignedIn() && isValidId(userId) && isValidId(listingId) &&
+                         request.auth.uid == userId && isValidSavedItem(incoming(), userId, listingId);
+        allow update: if isSignedIn() && isValidId(userId) && isValidId(listingId) &&
+                         request.auth.uid == userId && isValidSavedItem(incoming(), userId, listingId) &&
+                         incoming().userId == existing().userId && incoming().listingId == existing().listingId;
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(listingId) && request.auth.uid == userId;
+      }
+    }
+
+    // Device FCM registration tokens - strict write-only schema, reads & deletes forbidden
+    match /fcm_tokens/{tokenId} {
+      allow get, list, delete: if false;
+      allow create, update: if tokenId is string && tokenId.size() >= 10 && tokenId.size() <= 512 &&
+                               isValidFcmToken(incoming(), tokenId);
+    }
+
+    // Cloud deletion tombstones - public read for all user devices; Admin-only create/update/delete
+    match /deleted_listings/{listingId} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidId(listingId) && isValidDeletedListing(incoming(), listingId);
+      allow delete: if isAdmin() && isValidId(listingId);
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-android-yuvapane-682f9637-cc4f-4dc3-a59b-28652538f60f",
+      "rules": "firestore.rules"
+    }
+  ],
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "functions": {
+    "source": "firebase-functions"
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.apk",
+      "**/*.aab"
+    ]
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8085
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}

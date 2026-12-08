@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="yuvapanel_admin_pin_security.xml"/>
+    <exclude domain="sharedpref" path="yuvapanel_auth_rate_limit.xml"/>
+    <exclude domain="sharedpref" path="yuvapanel_admin_deletion_security.xml"/>
+    <exclude domain="sharedpref" path="yuvapanel_firebase_messaging_prefs.xml"/>
+    <exclude domain="sharedpref" path="yuvapanel_fcm_prefs.xml"/>
+    <exclude domain="sharedpref" path="yuvapanel_ad_frequency_prefs.xml"/>
+</full-backup-content>

@@ -1,0 +1,12 @@
+{
+  "name": "yuvapanel-cloud-functions",
+  "description": "Firebase Cloud Functions (2nd Gen) for Yuvapanel instant multi-device listing notifications and cross-device deletion sync",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.3.0"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Listing": {
+      "title": "Listing",
+      "description": "Government scheme, competitive exam, or scholarship listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the listing" },
+        "title": { "type": "string", "description": "Title in English" },
+        "titleHi": { "type": "string", "description": "Title in Hindi" },
+        "category": { "type": "string", "enum": ["SCHEME", "EXAM", "SCHOLARSHIP"] },
+        "state": { "type": "string", "description": "Target state or All India" },
+        "educationLevel": { "type": "string", "description": "Target education qualification" },
+        "reservationCategory": { "type": "string", "description": "Target reservation quota" },
+        "gender": { "type": "string", "description": "Target gender" },
+        "announcementDate": { "type": "string", "description": "Announcement date" },
+        "deadlineDate": { "type": "string", "description": "Last date to apply" },
+        "daysRemaining": { "type": "integer", "description": "Days left until deadline" },
+        "officialLink": { "type": "string", "description": "Direct portal URL" },
+        "sourceName": { "type": "string", "description": "Government portal source name" },
+        "description": { "type": "string", "description": "Brief description in English" },
+        "descriptionHi": { "type": "string", "description": "Brief description in Hindi" },
+        "eligibilityCriteria": { "type": "string", "description": "Eligibility conditions" },
+        "eligibilityCriteriaHi": { "type": "string", "description": "Eligibility in Hindi" },
+        "requiredDocuments": { "type": "string", "description": "List of required documents" },
+        "requiredDocumentsHi": { "type": "string", "description": "Required documents in Hindi" },
+        "applicationProcess": { "type": "string", "description": "Step-by-step instructions" },
+        "applicationProcessHi": { "type": "string", "description": "Step-by-step in Hindi" },
+        "isTrending": { "type": "boolean", "description": "Whether the listing is trending" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last updated server timestamp" },
+        "createdAt": { "type": "integer", "description": "Creation epoch millis" }
+      },
+      "required": ["id", "title", "category", "officialLink", "sourceName"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "User bookmarked scheme or scholarship",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "description": "Referenced listing ID" },
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "title": { "type": "string", "description": "Listing title" },
+        "titleHi": { "type": "string", "description": "Listing title in Hindi" },
+        "category": { "type": "string", "description": "Category" },
+        "state": { "type": "string", "description": "State" },
+        "educationLevel": { "type": "string", "description": "Education level" },
+        "deadlineDate": { "type": "string", "description": "Deadline date" },
+        "officialLink": { "type": "string", "description": "Official link" },
+        "sourceName": { "type": "string", "description": "Source name" },
+        "isSaved": { "type": "boolean", "description": "Bookmark flag" },
+        "savedAt": { "type": "integer", "description": "Epoch timestamp" },
+        "lastSyncedAt": { "type": "integer", "description": "Epoch timestamp" }
+      },
+      "required": ["listingId", "userId", "title", "isSaved"]
+    },
+    "BroadcastAlert": {
+      "title": "BroadcastAlert",
+      "description": "Global notification broadcast to all student users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Alert ID" },
+        "title": { "type": "string", "description": "Notification title" },
+        "message": { "type": "string", "description": "Notification message" },
+        "category": { "type": "string", "description": "Category tag" },
+        "targetListingId": { "type": "string", "description": "Optional associated listing ID" },
+        "createdMillis": { "type": "integer", "description": "Client creation epoch millis" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Server creation timestamp" }
+      },
+      "required": ["id", "title", "message"]
+    },
+    "FcmToken": {
+      "title": "FcmToken",
+      "description": "Device FCM push notification registration token",
+      "type": "object",
+      "properties": {
+        "token": { "type": "string", "description": "FCM registration token" },
+        "platform": { "type": "string", "enum": ["android"] },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["token", "platform", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized admin UID registry managed server-side",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "description": "Admin role label" }
+      },
+      "required": ["role"]
+    },
+    "DeletedListing": {
+      "title": "DeletedListing",
+      "description": "Cloud deletion tombstone for permanently removing starter or admin listings across all devices",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Deleted listing ID matching document key" },
+        "deletedBy": { "type": "string", "description": "Admin UID that performed deletion" },
+        "deletedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of deletion" }
+      },
+      "required": ["id", "deletedAt"]
+    }
+  },
+  "firestore": {
+    "/listings/{listingId}": {
+      "schema": "Listing",
+      "description": "Online government schemes, exams, and scholarships synchronized across all users"
+    },
+    "/users/{userId}/saved_items/{listingId}": {
+      "schema": "SavedItem",
+      "description": "User private saved items and bookmarks"
+    },
+    "/broadcast_alerts/{alertId}": {
+      "schema": "BroadcastAlert",
+      "description": "Global notification alerts pushed by admin to all students"
+    },
+    "/fcm_tokens/{tokenId}": {
+      "schema": "FcmToken",
+      "description": "Write-only device FCM registration tokens"
+    },
+    "/admins/{uid}": {
+      "schema": "Admin",
+      "description": "Server-managed admin allowlist"
+    },
+    "/deleted_listings/{listingId}": {
+      "schema": "DeletedListing",
+      "description": "Cloud deletion tombstones read by all devices to permanently remove deleted listings"
+    }
+  }
+}
